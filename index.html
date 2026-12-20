@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Computing matrix multiplication with exponent nine fourths</title><meta name="author" content="Jon Chesterfield"/><style>
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("STIXTwoMath-Regular.woff2") format("woff2");
+}
+body {
+  margin: 0;
+  color: #222;
+  background: #fff;
+  font: 1.125rem/1.55 "STIX Two Text", "Cambria", "Times New Roman", "Liberation Serif", serif;
+}
+article { max-width: 44rem; margin: 3.5rem auto; padding: 0 1.5rem; }
+.paper-header { text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
+h1 { margin: 0 auto 0.5em; font-size: 2em; line-height: 1.12; text-wrap: balance; }
+h2 { margin: 1.5em 0 0.45em; font-size: 1.22em; line-height: 1.2; }
+p { margin: 0 0 0.68em; }
+a { color: #20466b; text-underline-offset: 0.12em; }
+.paper-author { margin: 0 0 0.7em; }
+.paper-author-name { display: block; }
+.paper-author-email { display: block; font-size: 0.9em; }
+.paper-metadata { font-size: 0.9em; color: #555; }
+.paper-metadata p, .paper-languages { display: inline-block; margin: 0 0.55em; vertical-align: top; }
+.paper-metadata .paper-doi { display: block; margin: 0.35em 0 0; }
+.paper-languages ul { margin: 0.4em 0 0; padding: 0; list-style: none; }
+pre {
+  margin: 0.65em 0 0.85em;
+  padding: 0.4em 0.85em;
+  border-left: 2px solid #ccc;
+  overflow: auto;
+}
+code { font-size: 0.85em; overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
+math { font-family: "STIX Two Math", "Latin Modern Math", math; }
+math[display="block"] { margin: 0.65em 0; }
+ol { margin: 0.45em 0 0; padding-left: 1.5em; }
+.paper-bullets { margin: 0.45em 0 0.8em; padding-inline-start: 1.4em; }
+.paper-bullets li + li { margin-block-start: 0.35em; }
+
+@page {
+  size: A4;
+  margin: 19mm 22mm 20mm;
+  @bottom-center { content: counter(page); font: 9pt "Times New Roman", serif; }
+}
+@media print {
+  body { font-size: 10.5pt; line-height: 1.36; }
+  article { max-width: none; margin: 0; padding: 0; }
+  .paper-header { padding-bottom: 0.65em; break-inside: avoid; }
+  h1 { font-size: 18pt; }
+  h2 { break-after: avoid; }
+  .paper-page-break + * { break-before: page; }
+  p, li { orphans: 2; widows: 2; }
+  .paper-bullets li { break-inside: avoid; }
+  .paper-languages, .paper-metadata .paper-download { display: none; }
+  pre { padding: 0.2em 0.65em; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+  pre code { font-size: 8.25pt; overflow-wrap: inherit; }
+}
+    
+.paper-metadata .paper-links { display: block; margin-top: 0.35em; }
+.paper-links a + a::before { content: " · "; }
+li a[href^="#"] { font-size: 85%; white-space: nowrap; }
+code { font-family: "DejaVu Sans Mono", monospace; }
+@media print {
+  @page { margin-inline: 20mm; }
+  section p { text-wrap: pretty; }
+  #abstract p { font-size: 12pt; line-height: 1.45; }
+  .paper-bullets li { font-size: 10pt; text-wrap: pretty; }
+  p code, math { white-space: nowrap; }
+  pre { font-size: 8.5pt; line-height: 1.42; overflow-wrap: normal; }
+  h2, h2 + p:has(+ pre) { break-after: avoid; }
+  pre code { font-size: inherit; }
+}
+</style></head><body><main><article data-language="lean" data-version="v1.0" data-github="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths"><header class="paper-header"><h1>Computing matrix multiplication with exponent nine fourths</h1><p class="paper-author"><span class="paper-author-name">Jon Chesterfield</span> <a class="paper-author-email" href="mailto:research@rdpc.ai">research@rdpc.ai</a></p><div class="paper-metadata"><p><time datetime="2026-12-20">2026-12-20</time></p><p><a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/tree/v1.0">Version v1.0</a></p><p><a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths">GitHub</a></p><p><a href="https://orcid.org/0000-0002-8546-2014">ORCID 0000-0002-8546-2014</a></p><p class="paper-doi"><a href="https://doi.org/10.5281/zenodo.25433780">DOI 10.5281/zenodo.25433780</a></p><p class="paper-links"><a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/ComputingMatrixMultiplicationWithExponentNineFourths.pdf">PDF</a><a href="https://rdpcai.github.io/ComputingMatrixMultiplicationWithExponentNineFourths/">HTML</a><a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/rdpc/Paper.lean">Lean source</a><a href="#checking-the-proofs">Proof</a></p></div></header><section id="abstract"><h2>Abstract</h2><p>This paper is distributed in Lean, HTML, PDF and Markdown. The content is the same in each form.</p><p>Given a field <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math> and a positive integer precision <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>, we compute a numerical multiplier <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> independent of matrix size. For positive dimensions <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>n</mi></math> we compile the product of an <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>×</mo><mi>k</mi></math> matrix and a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><mo>×</mo><mi>n</mi></math> matrix over <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math> and compute the exact counts of field additions and multiplications. Let <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>s</mi><mo>=</mo><mi>max</mi><mo>(</mo><mi>m</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>n</mi><mo>)</mo></math>. Their sum is at most <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi><mo>⁢</mo><msup><mi>s</mi><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>p</mi></mrow></mfrac></mrow></msup></math>.</p><p>As <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> increases, the exponent in the bound approaches <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>9</mn><mn>4</mn></mfrac></math>, the square matrix multiplication exponent established by OpenAI <a class="citation" href="#ref-openai-2026">[2]</a>. Deriving the minimal multiplier and establishing the lower bound constructively is left for future work.</p></section><section id="conclusions"><h2>Conclusions</h2><p>This closes several questions the author had about the original paper:</p><ul class="paper-bullets"><li>
+        The <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>9</mn><mn>4</mn></mfrac></math> upper bound on the square matrix multiplication exponent holds constructively. <a href="#square-products-as-a-specialisation">Square bound</a>
+      </li><li>
+        The addition count has the same bound as the multiplication count. <a href="#operation-bounds-for-rectangular-products">Bounds</a>
+      </li><li>
+        The cost model can be 'count the operations' and reach the same bound. <a href="#counting-field-operations">Counts</a> <a href="#operation-bounds-for-rectangular-products">Bound</a>
+      </li><li>
+        The bound holds with the standard definitions of matrices and fields. <a href="#matrices">Matrices</a> <a href="#scalar-field">Fields</a>
+      </li><li>
+        For each rectangle there exists a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math> that minimises the total number of arithmetic operations. <a href="#operation-bounds-for-rectangular-products">Minimum</a>
+      </li><li>
+        The multiplier computed in this version of the work is larger than one would wish for practical purposes. <a href="#operation-bounds-for-rectangular-products">Multiplier</a>
+      </li><li>
+        The result is concise enough to derive without mathlib. <a href="#import-the-implementation-library">Imports</a>
+      </li></ul><p>The counts cover one execution of the program. Compilation depends on the field and the dimensions and precedes the choice of matrix entries.</p><p>OpenAI does not count the cost of constructing the program for a given matrix shape and neither do we. </p><p>The code in this paper is <a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/rdpc/Paper.lean">rdpc/Paper.lean</a>. Clone the repository <a class="citation" href="#ref-lean-repository">[1]</a> and install Elan. Run <code>lake build</code> or <code>lake comparator --paranoid</code> from the repository root. The pinned Lean reports only <code>propext</code> and <code>Quot.sound</code> required by this formalization.</p></section><div class="paper-page-break" hidden="hidden"> </div><section id="scalar-field"><h2>Scalar field</h2><p>The results are with respect to matrices over a scalar field. To avoid pulling in mathlib, defining a field here.</p><pre id="native-1"><code class="language-lean">def Field (F : Type) :=
+  Σ' zero : F,
+  Σ' one : F,
+  Σ' add : F → F → F,
+  Σ' neg : F → F,
+  Σ' mul : F → F → F,
+  let isUnit := fun x =&gt; ∃ y : F, mul y x = one
+  Σ' inverse : (x : F) → isUnit x → F,
+    ((∀ x y z, add (add x y) z = add x (add y z)) ∧
+     (∀ x y, add x y = add y x) ∧
+     (∀ x, add zero x = x) ∧
+     (∀ x, add (neg x) x = zero) ∧
+     (∀ x y z, mul (mul x y) z = mul x (mul y z)) ∧
+     (∀ x y, mul x y = mul y x) ∧
+     (∀ x, mul one x = x) ∧
+     (∀ x y z, mul x (add y z) = add (mul x y) (mul x z))) ∧
+    (one ≠ zero) ∧
+    (∀ x, ¬ isUnit x → x = zero) ∧
+    (∀ (x : F) (h : isUnit x), mul (inverse x h) x = one)</code></pre></section><section id="matrices"><h2>Matrices</h2><p>A matrix is a vector of rows. Not representing this as functions.</p><pre id="native-2"><code class="language-lean">structure Matrix (F : Type) (rows columns : Nat) where
+  elements : Vector (Vector F columns) rows
+
+instance {F : Type} {rows columns : Nat} :
+    GetElem (Matrix F rows columns) (Fin rows × Fin columns) F (fun _ _ =&gt; True) where
+  getElem matrix index _ :=
+    let (row, column) := index
+    (matrix.elements.get row).get column
+
+def dot {F : Type} {m k n : Nat} (field : Field F)
+    (A : Matrix F m k) (B : Matrix F k n) (i : Fin m) (j : Fin n) : F :=
+  let ⟨zero, _, add, _, mul, _, _⟩ := field
+  let terms := List.ofFn (fun l : Fin k =&gt; mul A[(i, l)] B[(l, j)])
+  terms.foldl add zero</code></pre></section><section data-role="imports" id="import-the-implementation-library"><h2>Import the implementation library.</h2><p>The Lean paper version needs these imports at the start.</p><pre id="native-3"><code class="language-lean">import rdpc.MatrixMultiplicationExponent.Application.ArrayProducts
+import rdpc.MatrixMultiplicationExponent.Application.CountedProducts
+open rdpc.MatrixMultiplicationExponent</code></pre></section><div class="paper-page-break" hidden="hidden"> </div><section id="compile-a-multiplication"><h2>Compile a multiplication</h2><p>The sequence of operations and its coefficients are compiled once for a specific field, before the matrix elements are supplied. The resulting program knows how many operations it applies.</p><pre id="native-4"><code class="language-lean">abbrev MatrixMultiplicationProgram {F : Type} (field : Field F) (m k n : Nat) :=
+  Application.ArrayProducts.MatrixMultiplicationProgram field m k n
+
+structure OperationCounts where
+  additions : Nat
+  multiplications : Nat
+
+def programOperationCounts {F : Type} {m k n : Nat} {field : Field F}
+    (program : MatrixMultiplicationProgram field m k n) : OperationCounts :=
+  let counts := <a class="definition-ref" data-module="MatrixMultiplicationExponent/Application" data-anchor="function-multiplicationProgramOperationCounts" href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/rdpc/Paper.lean#L122">Application.ArrayProducts.programOperationCounts</a> program
+  { additions := counts.1, multiplications := counts.2 }
+
+def compileRectangular {F : Type} {m k n : Nat} (field : Field F)
+    (hm : 1 ≤ m) (hk : 1 ≤ k) (hn : 1 ≤ n)
+    (precision : Nat) (hp : 1 ≤ precision) : MatrixMultiplicationProgram field m k n :=
+  Application.compileRectangular field hm hk hn precision hp</code></pre></section><section id="matrix-multiplication"><h2>Matrix multiplication</h2><p>Applying the compiled program computes a matrix of the right shape with the right elements.</p><pre id="native-5"><code class="language-lean">def multiply {F : Type} {m k n : Nat} (field : Field F)
+    (program : MatrixMultiplicationProgram field m k n)
+    (A : Matrix F m k) (B : Matrix F k n) :
+    {result : Matrix F m n // ∀ (i : Fin m) (j : Fin n),
+      result[(i, j)] = dot field A B i j} :=
+  let result : Matrix F m n :=
+    ⟨Application.ArrayProducts.programEvalMatrix field program A.elements B.elements⟩
+  ⟨result,
+    Application.programEvalMatrixIsMultiplication field program A.elements B.elements⟩</code></pre></section><div class="paper-page-break" hidden="hidden"> </div><section id="counting-field-operations"><h2>Counting field operations</h2><p>Multiply with an augmented field that counts the add, mul operations. The result preserves the elements and the counts match the program.</p><pre id="native-6"><code class="language-lean">structure CountingField (F : Type) where
+  field : Field F
+
+def CountingField.add {F : Type} (counting : CountingField F) (x y : F) :
+    F × (Nat × Nat) :=
+  let ⟨_, _, add, _, _, _, _⟩ := counting.field
+  (add x y, (1, 0))
+
+def CountingField.mul {F : Type} (counting : CountingField F) (x y : F) :
+    F × (Nat × Nat) :=
+  let ⟨_, _, _, _, mul, _, _⟩ := counting.field
+  (mul x y, (0, 1))
+
+def multiplyWithCounts {F : Type} {m k n : Nat} (counting : CountingField F)
+    (program : MatrixMultiplicationProgram counting.field m k n)
+    (A : Matrix F m k) (B : Matrix F k n) :
+    {run : Matrix F m n × OperationCounts //
+      run.2.additions = (programOperationCounts program).additions ∧
+      run.2.multiplications = (programOperationCounts program).multiplications} :=
+  let run := Application.ArrayProducts.programEvalMatrixWithFieldCalls
+    counting.field program counting.add counting.mul A.elements B.elements
+  ⟨(⟨run.1⟩, ⟨run.2.1, run.2.2⟩),
+    Application.ArrayProducts.programFieldCallCountsExactly
+      counting.field program counting.add counting.mul (fun _ _ =&gt; rfl) (fun _ _ =&gt; rfl)
+      A.elements B.elements⟩
+
+theorem multiplyWithCountsPreservesElements {F : Type} {m k n : Nat} (field : Field F)
+    (program : MatrixMultiplicationProgram field m k n)
+    (A : Matrix F m k) (B : Matrix F k n) :
+    let plain := (multiply field program A B).val
+    let counted := (multiplyWithCounts ⟨field⟩ program A B).val.1
+    ∀ (i : Fin m) (j : Fin n), plain[(i, j)] = counted[(i, j)] :=
+  Application.countedMultiplicationPreservesElements field program A.elements B.elements</code></pre></section><div class="paper-page-break" hidden="hidden"> </div><section id="operation-bounds-for-rectangular-products"><h2>Operation bounds for rectangular products</h2><p>At precision <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>, the exponent is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>9</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>p</mi></mrow></mfrac></mrow></math>. We compute a sufficient constant independent of the matrix dimensions.</p><pre id="native-7"><code class="language-lean">def CountsWithinExponent (actual expected : OperationCounts)
+    (p size multiplier : Nat) : Prop :=
+  actual.additions = expected.additions ∧
+  actual.multiplications = expected.multiplications ∧
+  actual.additions ^ (4 * p) ≤ multiplier * size ^ (9 * p + 1) ∧
+  actual.multiplications ^ (4 * p) ≤ multiplier * size ^ (9 * p + 1)
+
+theorem rectangularOperationCountsWithinExponent {F : Type} (field : Field F)
+    (p : Nat) (hp : 1 ≤ p) :
+  let multiplier := Application.rectangularExponentMultiplier field p hp
+  0 &lt; multiplier ∧
+    ∀ (m k n : Nat) (hm : 1 ≤ m) (hk : 1 ≤ k) (hn : 1 ≤ n)
+      (A : Matrix F m k) (B : Matrix F k n),
+      let program := compileRectangular field hm hk hn p hp
+      let run := multiplyWithCounts ⟨field⟩ program A B
+      CountsWithinExponent run.val.2 (programOperationCounts program)
+        p (max m (max k n)) multiplier :=
+  Application.rectangularOperationCountsMeetExponent field p hp Matrix.elements
+
+theorem rectangularTotalArithmeticMeetsExponent {F : Type} (field : Field F)
+    (p : Nat) (hp : 1 ≤ p) :
+    let multiplier := Application.rectangularExponentMultiplier field p hp
+    0 &lt; multiplier ∧
+      ∀ (m k n : Nat) (hm : 1 ≤ m) (hk : 1 ≤ k) (hn : 1 ≤ n)
+        (A : Matrix F m k) (B : Matrix F k n),
+        let program := compileRectangular field hm hk hn p hp
+        let counts := (multiplyWithCounts ⟨field⟩ program A B).val.2
+        (counts.additions + counts.multiplications) ^ (4 * p) ≤
+          multiplier * max m (max k n) ^ (9 * p + 1) :=
+  Application.rectangularTotalArithmeticWithinComputedBound field p hp Matrix.elements
+
+theorem rectangularTotalMinimumExists {F : Type} (field : Field F)
+    (m k n : Nat) (hm : 1 ≤ m) (hk : 1 ≤ k) (hn : 1 ≤ n) :
+    ∃ p : Nat, ∃ hp : 1 ≤ p, ∀ (q : Nat) (hq : 1 ≤ q),
+      let best := programOperationCounts (compileRectangular field hm hk hn p hp)
+      let other := programOperationCounts (compileRectangular field hm hk hn q hq)
+      best.additions + best.multiplications ≤ other.additions + other.multiplications :=
+  Application.ArrayProducts.rectangularMinimumPrice field m k n hm hk hn</code></pre></section><div class="paper-page-break" hidden="hidden"> </div><section id="square-products-as-a-specialisation"><h2>Square products as a specialisation</h2><p>Setting all three dimensions to <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> gives the square bound with the same program and multiplier.</p><pre id="native-8"><code class="language-lean">def compileSquare {F : Type} (field : Field F)
+    (precision : Nat) (hk : 1 ≤ precision) (n : Nat) (hn : 1 ≤ n) :
+    MatrixMultiplicationProgram field n n n :=
+  compileRectangular field hn hn hn precision hk
+
+theorem squareOperationCountsWithinExponent {F : Type} (field : Field F)
+    (p : Nat) (hp : 1 ≤ p) :
+  let multiplier := Application.squareExponentMultiplier field p hp
+  0 &lt; multiplier ∧
+    ∀ (n : Nat) (hn : 1 ≤ n) (A B : Matrix F n n),
+      let program := compileSquare field p hp n hn
+      let run := multiplyWithCounts ⟨field⟩ program A B
+      CountsWithinExponent run.val.2 (programOperationCounts program) p n multiplier :=
+  Application.squareOperationCountsMeetExponent field p hp Matrix.elements
+
+theorem squareTotalArithmeticMeetsExponent {F : Type} (field : Field F)
+    (p : Nat) (hp : 1 ≤ p) :
+    let multiplier := Application.squareExponentMultiplier field p hp
+    0 &lt; multiplier ∧
+      ∀ (n : Nat) (hn : 1 ≤ n) (A B : Matrix F n n),
+        let program := compileSquare field p hp n hn
+        let counts := (multiplyWithCounts ⟨field⟩ program A B).val.2
+        (counts.additions + counts.multiplications) ^ (4 * p) ≤
+          multiplier * n ^ (9 * p + 1) :=
+  Application.squareTotalArithmeticWithinComputedBound field p hp Matrix.elements</code></pre></section><section id="checking-the-proofs"><h2>Checking the proofs</h2><p>Run <code>lake build</code> in the git repo with the pinned Lean toolchain. Lean prints the axioms of each paper theorem in <a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/Results.lean">Results.lean</a>. <a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/Audit.lean">Audit.lean</a> checks every declaration in the paper modules, including private helpers and compiler proofs. It permits only <code>propext</code> and <code>Quot.sound</code>. A dependency on <code>Classical.choice</code> or an admitted proof fails the build.</p><p>On Linux with bubblewrap and user namespaces, the following command also works directly from a fresh clone.</p><p><code>lake comparator --paranoid</code></p><p>Lake enforces <a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths/blob/v1.0/comparator.json">comparator.json</a> on the named theorems and definitions and replays their dependencies through the bundled kernels. There is no separate specification involved. </p></section><section id="references"><h2>References</h2><ol><li id="ref-lean-repository"><a href="https://github.com/rdpcai/ComputingMatrixMultiplicationWithExponentNineFourths">Lean source for Computing matrix multiplication with exponent nine fourths. GitHub.</a></li><li id="ref-openai-2026"><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">OpenAI (2026). The matrix multiplication exponent is nine fourths.</a></li></ol></section></article></main></body></html>

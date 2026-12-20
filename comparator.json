@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Results",
+  "solution_module": "rdpc.Paper",
+  "theorem_names": [
+    "multiplyWithCountsPreservesElements",
+    "rectangularOperationCountsWithinExponent",
+    "rectangularTotalArithmeticMeetsExponent",
+    "rectangularTotalMinimumExists",
+    "squareOperationCountsWithinExponent",
+    "squareTotalArithmeticMeetsExponent"
+  ],
+  "definition_names": [
+    "Field",
+    "dot",
+    "MatrixMultiplicationProgram",
+    "programOperationCounts",
+    "compileRectangular",
+    "multiply",
+    "CountingField.add",
+    "CountingField.mul",
+    "multiplyWithCounts",
+    "CountsWithinExponent",
+    "compileSquare"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

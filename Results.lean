@@ -1,0 +1,8 @@
+import rdpc.Paper
+
+#print axioms multiplyWithCountsPreservesElements
+#print axioms rectangularOperationCountsWithinExponent
+#print axioms rectangularTotalArithmeticMeetsExponent
+#print axioms rectangularTotalMinimumExists
+#print axioms squareOperationCountsWithinExponent
+#print axioms squareTotalArithmeticMeetsExponent

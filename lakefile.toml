@@ -1,0 +1,20 @@
+name = "rdpc"
+defaultTargets = ["rdpc", "Results"]
+
+[leanOptions]
+autoImplicit = false
+maxRecDepth = 16384
+maxHeartbeats = 2000000
+
+[[lean_lib]]
+name = "rdpc"
+roots = ["rdpc.Paper"]
+globs = ["rdpc.+"]
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Results"
+# Run the audit without importing the Lean elaborator into the proof library.
+needs = ["Audit"]
